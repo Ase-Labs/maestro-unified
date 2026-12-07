@@ -1,0 +1,41 @@
+# Python requirements for the Maestro Unified Daemon ecosystem
+# =============================================================
+#
+# Three groups of consumers:
+#   1) GPU worker (maestro_unified_gpu_worker.py)
+#   2) Client     (maestro_unified_client.py)
+#   3) Training helpers (maestro_training_helpers.py)
+#
+# Install with: pip install -r requirements.txt
+#
+# torch is intentionally left UNPINNED because the right wheel depends on
+# your CUDA version (cu118/cu121/cu124/...). Install the appropriate wheel
+# manually before running anything else:
+#
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+#
+# llama-cpp-python is the most common backend. Build flags for GPU support
+# depend on your CUDA toolkit:
+#
+#   set CMAKE_ARGS=-DGGML_CUDA=on
+#   pip install llama-cpp-python --no-binary=llama-cpp-python
+#
+# (or grab a pre-built wheel from one of the community indexes)
+
+# Core runtime
+numpy>=1.23
+psutil>=5.9
+
+# GPU worker - the daemon talks to one of these
+llama-cpp-python>=0.2.50    ; sys_platform == "win32"
+
+# Optional: PyTorch is required for the training helpers and for the
+# (future) native CUDA backend in the GPU worker. Install separately as
+# documented above; the constraint below is just a soft expectation.
+# torch>=2.1                  ; sys_platform == "win32"
+
+# Optional: more accurate GPU memory info than torch alone provides
+pynvml>=11.5                ; sys_platform == "win32"
+
+# Test suite (optional)
+pytest>=7.0

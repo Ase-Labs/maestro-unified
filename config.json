@@ -1,0 +1,44 @@
+{
+  "_comment": "Maestro Unified Daemon PRO config - Workstation profile (2x RTX 6000, 256 GB).",
+  "_comment2": "Most values are autotuned at startup; you only need to override what isn't right.",
+
+  "ram_enabled": true,
+  "cpu_enabled": true,
+  "gpu_enabled": true,
+
+  "cpu_cache_gb":      32,
+  "tensor_cache_gb":   64,
+  "cpu_pool_threads":  0,
+  "pipe_pool_threads": 0,
+
+  "pipe_allow_everyone": false,
+
+  "_numa_note": "Pin pool threads to NUMA-local CPUs. Keep false when OpenBLAS is in use (it does its own pinning). Set true only on dual-socket boxes without BLAS.",
+  "numa_pinning": false,
+
+  "gpu_python_exe":  "C:\\Program Files\\Python310\\python.exe",
+  "gpu_worker_path": "C:\\Ase_RamHeart\\maestro_unified\\maestro_unified_gpu_worker.py",
+  "gpu_default_gguf": "",
+  "gpu_watchdog": true,
+  "gpu_max_restarts": 8,
+  "gpu_health_interval_s": 30,
+
+  "log_file":    "C:\\Ase_RamHeart\\maestro_unified\\Logs\\daemon.log",
+  "log_max_mb":  64,
+  "log_backups": 5,
+
+  "_tcp_note": "Enable when you want this machine to accept jobs from another host. Generate a strong token! See DEPLOYMENT.md.",
+  "tcp": {
+    "enabled":     false,
+    "bind_addr":   "0.0.0.0",
+    "bind_port":   9100,
+    "auth_token":  ""
+  },
+
+  "_http_note": "Optional Prometheus-compatible metrics endpoint.",
+  "http": {
+    "enabled":   false,
+    "bind_addr": "127.0.0.1",
+    "bind_port": 9101
+  }
+}

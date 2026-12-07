@@ -1,0 +1,44 @@
+{
+  "_comment": "Maestro Unified Daemon PRO config - Server profile (2x E5-2630 v2, 224 GB, 2x Tesla P4).",
+  "_comment2": "This box is the CPU power-house: high pool threads, big tensor cache, TCP enabled.",
+
+  "ram_enabled": true,
+  "cpu_enabled": true,
+  "gpu_enabled": true,
+
+  "cpu_cache_gb":      64,
+  "tensor_cache_gb":   96,
+  "cpu_pool_threads":  20,
+  "pipe_pool_threads": 24,
+
+  "pipe_allow_everyone": false,
+
+  "_numa_note": "Server is dual-socket E5-2630 v2 - NUMA pinning gives 10-20% on the fallback kernel. With OpenBLAS active leave this false.",
+  "numa_pinning": false,
+
+  "_gpu_note": "Tesla P4 is SM 6.1, llama.cpp works well; the native maestro_gpu backend prefers SM>=7.",
+  "gpu_python_exe":  "C:\\Python310\\python.exe",
+  "gpu_worker_path": "C:\\maestro_unified\\maestro_unified_gpu_worker.py",
+  "gpu_default_gguf": "",
+  "gpu_watchdog": true,
+  "gpu_max_restarts": 8,
+  "gpu_health_interval_s": 30,
+
+  "log_file":    "C:\\maestro_unified\\Logs\\daemon.log",
+  "log_max_mb":  128,
+  "log_backups": 5,
+
+  "tcp": {
+    "_comment":   "REPLACE auth_token with a 32+ char random secret before exposing the port. Generate with `python -c \"import secrets; print(secrets.token_urlsafe(48))\"`.",
+    "enabled":    true,
+    "bind_addr":  "0.0.0.0",
+    "bind_port":  9100,
+    "auth_token": "CHANGE-ME-32-or-more-random-bytes"
+  },
+
+  "http": {
+    "enabled":   true,
+    "bind_addr": "127.0.0.1",
+    "bind_port": 9101
+  }
+}
